@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            width:100%;
+        }
+        th,td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        th{
+            backdrop-color:lightgray;
+        }
+    </style>
+</head>
+<body>
+    <h1>Danh sách công việc</h1>
+    <a th:href="@{/tasks/add}">Thêm công việc</a>
+    <br><br>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Tên công việc</th>
+        <th>Hạn hoàn thành</th>
+        <th>Mức ưu tiên</th>
+    </tr>
+    <tr th:each="task:${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.title}"></td>
+        <td th:text="${task.deadline}"></td>
+        <td th:text="${task.priority}"></td>
+    </tr>
+</table>
+</body>
+</html>

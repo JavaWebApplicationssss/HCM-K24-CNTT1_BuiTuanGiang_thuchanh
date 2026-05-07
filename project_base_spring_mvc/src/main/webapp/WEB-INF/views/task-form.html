@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+        .error{
+            color: red;
+        }
+
+        input, select{
+            width: 300px;
+            padding: 8px;
+        }
+
+        .form-group{
+            margin-bottom: 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>
+        Thêm công việc mới
+    </h1>
+    <form th:action="@{/tasks/save}"
+          th:object="${taskItem}"
+          method="post"
+    >
+    <div class="form-group">
+        <label>Tên công việc</label>
+        <br>
+        <input type="text" th:field="*{title}">
+        <div class="error"
+        th:if="${#fields.hasErrors('title')}"
+             th:errors="*{title}"
+        >
+        </div>
+    </div>
+        <!-- DEADLINE -->
+        <div class="form-group">
+
+            <label>Hạn hoàn thành:</label>
+            <br>
+
+            <input type="date" th:field="*{deadline}">
+
+            <div class="error"
+                 th:if="${#fields.hasErrors('deadline')}"
+                 th:errors="*{deadline}">
+            </div>
+
+        </div>
+
+        <!-- PRIORITY -->
+        <div class="form-group">
+
+            <label>Mức ưu tiên:</label>
+            <br>
+
+            <select th:field="*{priority}">
+                <option value="">-- Chọn mức ưu tiên --</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+            </select>
+
+            <div class="error"
+                 th:if="${#fields.hasErrors('priority')}"
+                 th:errors="*{priority}">
+            </div>
+
+        </div>
+
+        <button type="submit">Lưu công việc</button>
+    </form>
+</body>
+</html>
